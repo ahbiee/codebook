@@ -158,7 +158,7 @@ $N \le 20$、分成兩組、每個選或不選 & 選/不選遞迴 $O(2^N)$ (Brut
 
 \Algorithm{擴展歐幾里得}{解 $ax+by=\gcd(a,b)$；模數不是質數時的模逆元。}{$O(\log \min(a,b))$}{cpp}{source/Math/exGCD.cpp}{}
 
-% [未學，學會後刪掉行首的 % 即可] \Algorithm{中國剩餘定理 CRT}{解同餘方程組 (模數可不互質)。需要 exGCD.cpp。}{$O(k\log M)$}{cpp}{source/Math/CRT.cpp}{}
+\Algorithm{中國剩餘定理 CRT}{解同餘方程組 (模數可不互質)。需要 exGCD.cpp。}{$O(k\log M)$}{cpp}{source/Math/CRT.cpp}{}
 
 \Algorithm{組合數 C(n,k)}{$n \le 2000$ 用帕斯卡 (模數可非質數)；$n \le 10^6$ 用階乘 + 逆元 (模數須為質數)；$n$ 到 $10^{18}$、質數模數小用 Lucas。}{$O(N^2)$ / $O(N)$ 建表、$O(1)$ 查詢}{cpp}{source/Math/Combinatorics.cpp}{}
 
@@ -172,7 +172,7 @@ $10^{18}$ & 897612484786617600 & 103680 \\
 \end{tabular}
 \vspace{2pt}
 
-% [未學，學會後刪掉行首的 % 即可] \Algorithm{Miller-Rabin、Pollard Rho}{$10^{18}$ 以內的質數判斷 (確定性) 與快速質因數分解。}{判斷 $O(\log^2 N)$，分解約 $O(N^{1/4})$}{cpp}{source/Math/MillerRabin.cpp}{}
+\Algorithm{Miller-Rabin、Pollard Rho}{$10^{18}$ 以內的質數判斷 (確定性) 與快速質因數分解。}{判斷 $O(\log^2 N)$，分解約 $O(N^{1/4})$}{cpp}{source/Math/MillerRabin.cpp}{}
 
 \Algorithm{尤拉函數 $\varphi$}{$1\sim N$ 中與 $N$ 互質的個數；另附 $1\sim N$ 全部建表。}{$O(\sqrt N)$ / 建表 $O(N\log\log N)$}{cpp}{source/Math/EulerPhi.cpp}{}
 
