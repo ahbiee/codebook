@@ -28,14 +28,6 @@ ll weighted_interval(vector<int> &chosen) { // 輸入 s[1..n], e[1..n], r[1..n]�
     sort(chosen.begin(), chosen.end()); // [改] 要依時間順序輸出: 改成依 s 排序
     return dp[n];
 }
-int main() { // 輸入: n，接著 n 行 s e r；輸出最大獎勵與選的工作編號
-    cin >> n;
-    for (int i = 1; i <= n; i++) cin >> s[i] >> e[i] >> r[i];
-    vector<int> chosen;
-    cout << weighted_interval(chosen) << '\n';
-    for (int i = 0; i < (int)chosen.size(); i++) cout << chosen[i] << " \n"[i + 1 == (int)chosen.size()];
-    return 0;
-}
 /* 範例: (1,3,5) (2,4,6) (3,5,5) (4,6,4)
    TOUCH_OK = true : 10 (選 1,3 或 2,4)    TOUCH_OK = false: 9 (選 1,4)
    [變形]

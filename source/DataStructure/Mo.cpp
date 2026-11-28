@@ -21,5 +21,6 @@ void mo() { // 詢問存在 ql[i], qr[i] (0-based、閉區間)
         while (L < ql[i]) remove_(L++);
         ans[i] = cur;
     }
+    while (L <= R) remove_(L++); // 還原 cnt_，多筆測資可直接再呼叫
 }
 // a[i] 值很大時先座標壓縮。有修改的版本 (帶修莫隊) 很少考，遇到再說

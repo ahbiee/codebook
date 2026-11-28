@@ -26,27 +26,25 @@ int lps(const string &s) {
     }
     return m ? f[0][m - 1] : 0;
 }
-// 變成迴文的最少編輯 (插入/刪除/取代都算 1)，並輸出字典序最小的結果字串
-pair<int, string> palindrome_edit(const string &s) {
+// 變成迴文的最少「插入」次數，並輸出字典序最小的結果字串 (插入後長度固定 = m + 次數)
+pair<int, string> palindrome_insert(const string &s) {
     int m = s.size();
     if (!m) return {0, ""};
     vector<vector<int>> f(m + 1, vector<int>(m + 1, 0));
     for (int i = m - 1; i >= 0; i--)
         for (int j = i + 1; j < m; j++)
-            f[i][j] = s[i] == s[j] ? f[i + 1][j - 1] : min({f[i + 1][j], f[i][j - 1], f[i + 1][j - 1]}) + 1;
-    string L, R; int i = 0, j = m - 1;
-    while (i < j) {
-        if (s[i] == s[j]) { L += s[i]; R += s[i]; i++; j--; continue; }
-        int best = 256, ch = 0; // 1 取代, 2 處理左, 3 處理右；同分取字典序小的字元
-        if (f[i + 1][j - 1] + 1 == f[i][j] && min(s[i], s[j]) < best) best = min(s[i], s[j]), ch = 1;
-        if (f[i + 1][j] + 1 == f[i][j] && s[i] < best) best = s[i], ch = 2;
-        if (f[i][j - 1] + 1 == f[i][j] && s[j] < best) best = s[j], ch = 3;
-        L += (char)best; R += (char)best;
-        if (ch == 1) i++, j--; else if (ch == 2) i++; else j--;
+            f[i][j] = s[i] == s[j] ? f[i + 1][j - 1] : min(f[i + 1][j], f[i][j - 1]) + 1;
+    string L; int i = 0, j = m - 1;
+    while (i < j) { // 兩端不同: 往次數少的走，同分取字典序小的字元 (在對面補一個一樣的)
+        if (s[i] == s[j]) L += s[i], i++, j--;
+        else if (f[i + 1][j] < f[i][j - 1] || (f[i + 1][j] == f[i][j - 1] && s[i] < s[j])) L += s[i++];
+        else L += s[j--];
     }
+    string R = L; reverse(R.begin(), R.end());
     if (i == j) L += s[i];
-    reverse(R.begin(), R.end());
     return {f[0][m - 1], L + R};
 }
+/* 插入/刪除/取代都算 1 的「最少次數」: 不同時改成 min({f[i+1][j], f[i][j-1], f[i+1][j-1]}) + 1
+   (可刪除時字典序最小不能用上面的逐字貪心回溯，只求次數) */
 /* 迴文子序列「總數」(位置不同算不同):
    s[i]==s[j]: f = f[i+1][j] + f[i][j-1] + 1；否則 f = f[i+1][j] + f[i][j-1] - f[i+1][j-1] */

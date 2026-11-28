@@ -1,8 +1,8 @@
 // 活動選擇: 找到最多選幾個互不重疊的區間 (或= n - 最少刪除數)。依「結束時間」排序，能選就選
 int max_non_overlap(vector<pair<int, int>> seg) { // {start, end}，[s, e) 半開區間
-    sort(seg.begin(), seg.end(), [](auto &a, auto &b) { return a.second < b.second; });
+    sort(seg.begin(), seg.end(), [](auto &a, auto &b) { return a.second != b.second ? a.second < b.second : a.first < b.first; });
     int cnt = 0; ll cur_end = LLONG_MIN; // 一開始什麼都沒選；第一個 (最早結束的) 會在迴圈裡被選到
-    for (auto [s, e] : seg) // 寫法已保證 s == e (長度為0) 時也會成功選中
+    for (auto [s, e] : seg) // 同結束再比開始 → s == e (長度為0) 時也會成功選中
         if (s >= cur_end) cnt++, cur_end = e; // [改] 閉區間 (端點碰到也算重疊): s > cur_end
     return cnt; // cnt 直接是答案
 }

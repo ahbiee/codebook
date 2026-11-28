@@ -16,6 +16,7 @@
 \usepackage{ifthen}
 
 \setstretch{1} % No line-spacing
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.9em}} % 目錄小節編號寬度 (預設 2.3em，10.10 會黏到標題)
 
 \renewcommand{\@listI}{% No spacing on list
 \leftmargin=25pt
@@ -40,7 +41,7 @@
 \newcommand{\WIP}{\textcolor{red}{\textbf{Working in progress.}}}
 
 \newcommand{\schoolname}{FJCU}
-\newcommand{\teamname}{UltraGrammer}
+\newcommand{\teamname}{Highly Programming Error}
 \newcommand{\authorname}{}
 
 \newcommand{\maketitlepage}{\maketitle

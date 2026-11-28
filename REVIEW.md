@@ -3,7 +3,7 @@
 基準版本：GitHub `ahbiee/codebook` main @ `8b06774`（2026-10-05，與本機「Codebook 25 pages」內容一致）。
 舊版完整保留在 git 歷史中，可用 `git diff` 逐檔比對。
 
-新版 PDF：**17 頁**（上限 25 頁，保留約 5 頁給你自己加東西）。
+新版 PDF：**17 頁**（上限 25 頁，保留約 5 頁給你自己加東西）。之後啟用莫隊、CRT、Miller-Rabin，目前為 **18 頁**。
 
 ---
 
@@ -79,13 +79,14 @@
 | SCC 強連通分量 / 2-SAT / 歐拉路徑 / MCMF | Graph/SCC.cpp、TwoSAT.cpp、Euler.cpp、MCMF.cpp |
 | 樹 DP・換根 DP・樹壓平 / HLD | Tree/TreeDP.cpp、HLD.cpp |
 | 字串 Hash / Suffix Array | String/Hash.cpp、SuffixArray.cpp |
-| Miller-Rabin / CRT / NTT | Math/MillerRabin.cpp、CRT.cpp、NTT.cpp |
-| 莫隊 | DataStructure/Mo.cpp |
+| NTT | Math/NTT.cpp |
 | 位元 DP / 數位 DP / 李超線段樹 | DP/Bitmask.cpp、Digit.cpp、LiChao.cpp |
 | 最近點對 / 矩形面積聯集 | Geometry/ClosestPair.cpp、RectUnion.cpp |
 | Möbius、Burnside 公式 | main.tex「常用公式」裡被 % 掉的兩行 |
 
-另外，橋（BCC.cpp）和 Möbius（線性篩）的程式碼已直接拿掉，CRT 搬到獨立的 `Math/CRT.cpp`。
+（莫隊、CRT、Miller-Rabin 已在之後的 commit 啟用。）
+
+另外，Möbius（線性篩）的程式碼已直接拿掉；橋只在 BCC.cpp 留一行判斷註解；CRT 搬到獨立的 `Math/CRT.cpp`。
 
 ## 五、刪減或改寫的內容（舊版都在 git 歷史中）
 
@@ -99,6 +100,20 @@
 ## 六、使用注意
 
 - 需要 **C++17**（使用了 structured binding `auto [a, b]`）。
-- `Math/math.cpp` 是空檔案、沒有被引用，可以刪除。
 - 幾份檔案的陣列很大，使用前先確認題目的記憶體限制：LCS 的 3005² int 約 36MB、TSP 2^18×18 ll 約 38MB、線性篩 1e7 約 50MB、Li Chao 的 XR 開到 1e6 時約 64MB。
 - 本機編譯方式不變（VS Code LaTeX Workshop 或 GitHub Actions）。只新增了 `array` 套件（TeX Live 內建）。
+
+## 七、第二輪審查修正（2026-11）
+
+| 檔案 | 修正 |
+|---|---|
+| DP/Interval.cpp | 原 `palindrome_edit` 回溯沒考慮「刪除」，輸出的字串不是字典序最小 (例 `ba` → `aa`，應為 `a`)。改成「只插入」版並輸出字典序最小；三種操作只留求次數的轉移式 |
+| Greedy/Nonoverlapping.cpp | 同結束時間沒比開始，`{3,3},{1,3}` 可能回傳 1 |
+| Math/exGCD.cpp | `inverse` 傳入負數會回傳 -1；通解註解改 `t = abs(b/g)` |
+| Tree/SecondMST.cpp | 自環非樹邊會算出約 1e18 的垃圾答案；函式內自動清空 `t[]` |
+| Graph/BCC.cpp | 只有自環的點會從所有 BCC 消失 (`add_edge` 忽略自環)；補「橋」的判斷註解 |
+| Geometry/point.cpp | `ld` 改 `ll` 後 `EPS = 0`，舊 `sign(0)` 會回傳 1；改寫 `sign` |
+| DataStructure/Mo.cpp、String/AC.cpp | 多次呼叫會殘留計數 (Mo 結尾還原 `cnt_`、AC `query` 開頭清 `occ`) |
+| DP/WeightedInterval.cpp | 刪掉測試用 `main()` |
+| 註解補充 | KM 禁止邊不可用 `-INF`、LCA 負權初值、單調棧右界 `n`、多機排程精確解、XOR 基第 63 位、位元函式 x=0 UB、整數開根溢位、帕斯卡上限 2000、DFS 起點 vis、FastIO 不可混用 cin/cout |
+| main.tex / teamnote.sty | 目錄兩位數小節編號黏字、高合成數表加標題、點線距離改行內除號、Windows 本機中文假粗體 |

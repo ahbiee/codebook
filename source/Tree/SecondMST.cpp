@@ -15,7 +15,7 @@ void merge_(ll &a1, ll &a2, ll b1, ll b2) { // 把 (b1,b2) 併進 (a1,a2)
 }
 ll second_mst(vector<tuple<ll, int, int>> edges) { // 回傳 -1 表示不存在
     sort(edges.begin(), edges.end());
-    init(n);
+    init(n); for (int i = 1; i <= n; i++) t[i].clear();
     vector<bool> in_mst(edges.size(), false);
     ll mst = 0; int used = 0;
     for (int i = 0; i < (int)edges.size(); i++) {
@@ -40,6 +40,7 @@ ll second_mst(vector<tuple<ll, int, int>> edges) { // 回傳 -1 表示不存在
     for (int i = 0; i < (int)edges.size(); i++) {
         if (in_mst[i]) continue;
         auto [w, u, v] = edges[i];
+        if (u == v) continue; // 自環不可能換進生成樹
         ll a1 = -INF, a2 = -INF;
         if (dep[u] < dep[v]) swap(u, v);
         for (int j = LOG - 1; j >= 0; j--)
@@ -56,4 +57,3 @@ ll second_mst(vector<tuple<ll, int, int>> edges) { // 回傳 -1 表示不存在
     }
     return best == INF ? -1 : best;
 }
-// 多筆測資: 記得 t[i].clear()

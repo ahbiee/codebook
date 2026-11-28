@@ -1,5 +1,5 @@
 const ll MOD = 1e9 + 7; // [改] 依題目
-// 一、帕斯卡三角形 (n <= 5000)：只有加法，MOD 不是質數也能用
+// 一、帕斯卡三角形 (n <= 2000)：只有加法，MOD 不是質數也能用 (MOD > 1e9 時 C 改用 ll)
 const int MAXC = 2005;
 int C[MAXC][MAXC];
 void build_pascal() {

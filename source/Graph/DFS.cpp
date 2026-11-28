@@ -26,7 +26,7 @@ bool has_cycle(int u) {
 // 3. 小 N (<= 10) 枚舉所有路徑: 回溯
 bool vis[MAXN];
 ll best;
-void all_paths(int u, ll len) {
+void all_paths(int u, ll len) { // 呼叫前先設 vis[s] = true，再 all_paths(s, 0)
     best = max(best, len);                        // [改] 依題意更新答案 (最長/最短/計數)
     for (int v : g[u]) if (!vis[v]) {
         vis[v] = true; all_paths(v, len + 1);

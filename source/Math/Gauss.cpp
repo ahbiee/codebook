@@ -28,7 +28,8 @@ int gauss(vector<vector<double>> a, vector<double> &x) {
 }
 // 模質數版: 除法改成乘逆元、fabs>EPS 改成 != 0；XOR 版 (開關燈問題): 減法改 ^，用 bitset
 
-// XOR 線性基: 從一堆數選子集，XOR 最大值 / 能否湊出 x
+// XOR 線性基: 從一堆數選子集，XOR 最大值 / 能否湊出 x。多筆測資要清空 basis
+// (值會用到第 63 位時，ll 全改 unsigned long long，否則 max 會因負數比較出錯)
 ll basis[64];
 bool insert_xor(ll x) {
     for (int i = 63; i >= 0; i--) if (x >> i & 1) {

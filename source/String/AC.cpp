@@ -1,4 +1,5 @@
 // 多個 pattern 同時在文章中匹配。root = 0
+// 多筆測資: tr[0..cnt]、fail_[0..cnt] 清零，cnt = 0，order_.clear()
 const int MAXN = 1000005, SIGMA = 26; // MAXN = pattern 總長 + 1
 int tr[MAXN][SIGMA], fail_[MAXN], occ[MAXN], cnt = 0;
 vector<int> order_; // BFS 順序
@@ -26,6 +27,7 @@ void build() { // 全部 insert 完再呼叫
 // 文章 text 跑一次。之後 pattern i 出現次數 = occ[end_node[i]]，O(|text| + 總長)
 void query(const string &text) {
     int u = 0;
+    fill(occ, occ + cnt + 1, 0); // 每篇文章重算，可查多篇
     for (char ch : text) u = tr[u][ch - 'a'], occ[u]++;
     for (int i = (int)order_.size() - 1; i >= 0; i--) { // 由深到淺，把次數加到 fail
         int v = order_[i];

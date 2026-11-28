@@ -12,13 +12,13 @@
     \setCJKmainfont{Noto Sans CJK TC}  % 給 GitHub Actions (Linux) 用的
     \setCJKmonofont{Noto Sans CJK TC}
 }{
-    \setCJKmainfont{Noto Sans TC}      % 給本機 Windows 用的
-    \setCJKmonofont{Noto Sans TC}
+    \setCJKmainfont[AutoFakeBold=2.5]{Noto Sans TC}      % 給本機 Windows 用的 (沒有粗體字重，用假粗體)
+    \setCJKmonofont[AutoFakeBold=2.5]{Noto Sans TC}
 }
 \usepackage{array}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
-\teamnote{FJCU}{UltraGrammer}{} % ahbiee
+\teamnote{FJCU}{Highly Programming Error}{} % ahbiee
 
 \ShowUsage
 \ShowComplexity
@@ -164,12 +164,15 @@ $N \le 20$、分成兩組、每個選或不選 & 選/不選遞迴 $O(2^N)$ (Brut
 
 \Algorithm{質數、質因數分解、線性篩}{單一數字 $O(\sqrt N)$；大量查詢用線性篩 (順便得到最小質因數 spf)。}{$O(\sqrt N)$ / 篩 $O(N)$}{cpp}{source/Math/Prime.cpp}{}
 
+\noindent\begin{minipage}{\columnwidth}
+\textbf{各範圍內因數最多的數} (估計因數個數上界)\par
 \begin{tabular}{@{}lll@{}}
 範圍 & 擁有最多因數的數 & 因數個數 \\
 $10^9$ & 735134400 & 1344 \\
 $2^{31}$ & 2095133040 & 1600 \\
 $10^{18}$ & 897612484786617600 & 103680 \\
 \end{tabular}
+\end{minipage}
 \vspace{2pt}
 
 \Algorithm{Miller-Rabin、Pollard Rho}{$10^{18}$ 以內的質數判斷 (確定性) 與快速質因數分解。}{判斷 $O(\log^2 N)$，分解約 $O(N^{1/4})$}{cpp}{source/Math/MillerRabin.cpp}{}
@@ -242,7 +245,7 @@ $10^{18}$ & 897612484786617600 & 103680 \\
 
 \Algorithm{二分圖判定 (著色)}{相鄰點塗不同色，衝突 = 有奇環。已處理不連通。}{$O(V+E)$}{cpp}{source/Graph/BipartiteCheck.cpp}{}
 
-\Algorithm{割點、橋、點雙連通分量}{一次 Tarjan 找出割點、橋與所有 v-BCC (孤立點自成一個)。用邊編號處理重邊。}{$O(V+E)$}{cpp}{source/Graph/BCC.cpp}{}
+\Algorithm{割點、橋、點雙連通分量}{一次 Tarjan 找出割點與所有 v-BCC (孤立點自成一個)；橋只差一行判斷 (見註解)。用邊編號處理重邊，自環直接忽略。}{$O(V+E)$}{cpp}{source/Graph/BCC.cpp}{}
 
 % [未學，學會後刪掉行首的 % 即可] \Algorithm{SCC 強連通分量 (Tarjan) 與縮點}{有向圖中互相可達的點分成一組，縮點後得到 DAG。}{$O(V+E)$}{cpp}{source/Graph/SCC.cpp}{}
 
@@ -277,8 +280,8 @@ $10^{18}$ & 897612484786617600 & 103680 \\
 \section{幾何}
 
 \subsection*{A. 點與直線}
-點 $(x_0,y_0)$ 到直線 $ax+by+c=0$ 的距離 $\frac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$；
-兩平行線 $ax+by+c_1=0$、$ax+by+c_2=0$ 距離 $\frac{|c_1-c_2|}{\sqrt{a^2+b^2}}$。
+點 $(x_0,y_0)$ 到直線 $ax+by+c=0$ 的距離 $|ax_0+by_0+c| / \sqrt{a^2+b^2}$；
+兩平行線 $ax+by+c_1=0$、$ax+by+c_2=0$ 距離 $|c_1-c_2| / \sqrt{a^2+b^2}$。
 
 \subsection*{B. 三角形}
 頂點 $A(x_1,y_1), B(x_2,y_2), C(x_3,y_3)$，對邊長 $a,b,c$，面積 $\Delta$。
@@ -299,7 +302,7 @@ O_y = \frac{1}{4\Delta} \begin{vmatrix} x_1 & x_1^2 + y_1^2 & 1 \\ x_2 & x_2^2 +
 面積 $=\sqrt{(s-a)(s-b)(s-c)(s-d) - abcd\cos^2\frac{A+C}{2}}$。圓內接四邊形時第二項為 0。
 只知道一個角：用餘弦定理求對角線，再用海龍公式算兩個三角形。
 
-\Algorithm{點與向量基礎}{點用 \texttt{pair<ld,ld>} 表示，附 \texttt{+ - * /}、內積 \texttt{dot}、外積 \texttt{cross}、\texttt{sign} (處理誤差)。座標全為整數時把 ld 改 ll。}{$O(1)$}{cpp}{source/Geometry/point.cpp}{}
+\Algorithm{點與向量基礎}{點用 \texttt{pair<ld,ld>} 表示，附 \texttt{+ - * /}、內積 \texttt{dot}、外積 \texttt{cross}、\texttt{sign} (處理誤差)。座標全為整數時把 ld 改 ll (含除法、sqrt 的函式就不能用)。}{$O(1)$}{cpp}{source/Geometry/point.cpp}{}
 
 \Algorithm{線段相交、直線交點}{外積跨立實驗，可處理端點接觸與共線重疊；矩形交集面積公式。}{$O(1)$}{cpp}{source/Geometry/Intersection.cpp}{}
 
@@ -335,7 +338,7 @@ O_y = \frac{1}{4\Delta} \begin{vmatrix} x_1 & x_1^2 + y_1^2 & 1 \\ x_2 & x_2^2 +
 
 \Algorithm{LCS 轉 LIS}{$B$ 的每個數換成它在 $A$ 中的位置，求嚴格 LIS = LCS。適合 $A,B$ 為排列時。}{$O(K\log K)$，$K$ 為配對數}{cpp}{source/DP/LCS_to_LIS.cpp}{}
 
-\Algorithm{區間 DP}{由短區間推長區間。合併石頭通用模板、最長迴文子序列、變迴文的最少編輯 (含輸出)。}{$O(N^3)$ / $O(N^2)$}{cpp}{source/DP/Interval.cpp}{}
+\Algorithm{區間 DP}{由短區間推長區間。合併石頭通用模板、最長迴文子序列、變迴文的最少插入 (輸出字典序最小) 與最少編輯次數。}{$O(N^3)$ / $O(N^2)$}{cpp}{source/DP/Interval.cpp}{}
 
 % [未學，學會後刪掉行首的 % 即可] \Algorithm{位元 DP (TSP)}{$N \le 20$，用 bitmask 表示「已經用過哪些」。}{$O(2^N N^2)$}{cpp}{source/DP/Bitmask.cpp}{}
 

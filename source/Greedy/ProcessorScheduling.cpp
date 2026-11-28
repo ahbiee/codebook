@@ -11,4 +11,5 @@ ll lpt_schedule(vector<ll> jobs, int m) {
     while (!pq.empty()) ans = max(ans, pq.top().first), pq.pop();
     return ans;
 }
-// 注意: 這只是近似解！題目要精確最佳解時，可以「對答案二分搜 + 檢查能不能塞進 m 台」
+// 注意: 這只是近似解！工作可任意分給機器時，精確解是 NP-hard (N <= 20 才能狀壓 DP / 爆搜剪枝)
+// 只有「工作依序、切成 <= m 段連續區間」才能對答案二分搜 + greedy 檢查 (見 Binary.cpp 常見 check)

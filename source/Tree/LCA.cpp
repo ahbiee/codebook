@@ -31,7 +31,7 @@ int lca(int u, int v) {
     return up[0][u];
 }
 ll path_max(int u, int v) { // u-v 路徑上的最大邊權
-    ll res = 0;
+    ll res = 0; // [改] 有負權: LLONG_MIN；改成 min: LLONG_MAX (路徑和直接用 distr)
     if (dep[u] < dep[v]) swap(u, v);
     for (int j = LOG - 1; j >= 0; j--)
         if (dep[u] - (1 << j) >= dep[v]) res = max(res, mx[j][u]), u = up[j][u];

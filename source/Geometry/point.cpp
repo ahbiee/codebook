@@ -1,8 +1,9 @@
 // 點/向量用 pair 表示 (.first = x, .second = y)。座標全是整數時把 ld 改成 ll，完全沒有誤差
+// (ll 版: 含除法/sqrt/三角函數的函式不能用；面積的 /2 會截斷 → 改存「兩倍面積」)
 typedef long double ld;
 typedef pair<ld, ld> P;
 const ld EPS = 1e-9, PI = acosl(-1);
-int sign(ld x) { return fabsl(x) < EPS ? 0 : (x < 0 ? -1 : 1); } // 浮點數比較一律用 sign
+int sign(ld x) { return x < -EPS ? -1 : x > EPS; } // 浮點數比較一律用 sign (改 ll 後 EPS = 0 也正確)
 P operator+(P a, P b) { return {a.first + b.first, a.second + b.second}; }
 P operator-(P a, P b) { return {a.first - b.first, a.second - b.second}; }
 P operator*(P a, ld k) { return {a.first * k, a.second * k}; }

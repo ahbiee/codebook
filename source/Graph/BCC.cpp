@@ -7,7 +7,7 @@ bool is_cut[MAXN];
 vector<pair<int, int>> g[MAXN]; // {鄰點, 邊編號}，邊編號用來處理重邊
 vector<vector<int>> bcc;
 vector<int> stk;
-void add_edge(int u, int v, int id) { g[u].push_back({v, id}); g[v].push_back({u, id}); }
+void add_edge(int u, int v, int id) { if (u == v) return; g[u].push_back({v, id}); g[v].push_back({u, id}); }
 void tarjan(int u, int pe) { // pe = 走進 u 的邊編號
     dfn[u] = low[u] = ++timer_;
     stk.push_back(u);
@@ -17,7 +17,7 @@ void tarjan(int u, int pe) { // pe = 走進 u 的邊編號
         if (dfn[v]) { low[u] = min(low[u], dfn[v]); continue; } // 回邊
         child++;
         tarjan(v, id);
-        low[u] = min(low[u], low[v]);
+        low[u] = min(low[u], low[v]); // 橋: low[v] > dfn[u] → 邊 id 是橋 (重邊靠 id 已處理)
         if (low[v] >= dfn[u]) {
             if (pe != -1) is_cut[u] = true;
             vector<int> comp = {u}; // u 留在 stack 上 (可能還屬於別的 BCC)
